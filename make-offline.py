@@ -9,7 +9,7 @@ for r,d,fs in os.walk('.'):
     if '/' not in p and p.endswith(('.png','.jpg','.html')) and p not in('quota.png','icon-192.png','icon-512.png','apple-touch-icon.png','favicon.png'):continue
     if top in('carta','notte'):
       if p.endswith('index.html'):continue
-    elif '/' in p and top not in('sen','vc','lib'):continue
+    elif '/' in p and top not in('sen','vc','lib','dem'):continue
     L.append(p)
 L=sorted(L)+['carta/','notte/'];h=hashlib.md5()
 for p in L:
