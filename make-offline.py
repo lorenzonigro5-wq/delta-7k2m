@@ -14,4 +14,5 @@ for r,d,fs in os.walk('.'):
 L=sorted(L)+['carta/','notte/'];h=hashlib.md5()
 for p in L:
   if not p.endswith('/'):h.update(p.encode());h.update(open(p,'rb').read())
-json.dump({'v':h.hexdigest()[:10],'b':sum(os.path.getsize(p) for p in L if not p.endswith('/')),'f':L},open('offline.json','w'))
+H={p:(hashlib.md5(open(p,'rb').read()).hexdigest()[:8] if not p.endswith('/') else 'p') for p in L}
+json.dump({'v':h.hexdigest()[:10],'b':sum(os.path.getsize(p) for p in L if not p.endswith('/')),'f':L,'h':H},open('offline.json','w'))
