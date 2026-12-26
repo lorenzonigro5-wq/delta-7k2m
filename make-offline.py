@@ -5,10 +5,11 @@ for r,d,fs in os.walk('.'):
   if '.git' in r:continue
   for f in fs:
     p=os.path.join(r,f)[2:];top=p.split('/')[0]
-    if p in('sw.js','offline.json','robots.txt','.nojekyll','manifest.webmanifest','make-offline.py'):continue
+    if p in('sw.js','offline.json','robots.txt','.nojekyll','manifest.webmanifest','make-offline.py','make-tiles.py'):continue
     if '/' not in p and p.endswith(('.png','.jpg','.html')) and p not in('quota.png','icon-192.png','icon-512.png','apple-touch-icon.png','favicon.png'):continue
     if top in('carta','notte'):
-      if p.endswith('index.html'):continue
+      # le immagini intere e hs/ servono solo a make-tiles.py: l'app usa i riquadri in t/
+      if p.endswith('index.html') or p.split('/')[1] in('hs','rilievo.jpg','curve50.png','curve100.png','curve500.png','gruppi.png'):continue
     elif '/' in p and top not in('sen','vc','lib','dem'):continue
     L.append(p)
 L=sorted(L)+['carta/','notte/'];h=hashlib.md5()
